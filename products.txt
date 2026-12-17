@@ -1,0 +1,13 @@
+P0401|Intro to Programming|Omar Hassan|Computer Science|13|12
+P0402|Data Structures|Omar Hassan|Computer Science|16|19
+P0403|Database Basics|Laila Mansour|Computer Science|19|26
+P0404|World History|Karim Adel|History|22|9
+P0405|Business Studies|Sara Nabil|Business|25|16
+P0406|Physics Essentials|Youssef Farid|Science|28|23
+P0407|English Grammar|Mona Samir|Language|31|6
+P0408|Creative Writing|Mona Samir|Language|34|13
+P0409|Mathematics Guide|Ahmed Tarek|Mathematics|37|20
+P0410|Cybersecurity Basics|Laila Mansour|Computer Science|40|27
+P0411|Project Management|Sara Nabil|Business|43|10
+P0412|Web Development|Nour Khaled|Computer Science|46|17
+
