@@ -1,111 +1,75 @@
 #include "Validation.h"
 #include <iostream>
-#include <limits>
-#include <cctype>
+#include <string>
 
 using namespace std;
 
 string trimString(const string& str) {
-    int start = 0;
-    while (start < (int)str.length() && isspace((unsigned char)str[start])) {
-        start++;
+    string s = str;
+    while (!s.empty() && (s.front() == ' ' || s.front() == '\t' || s.front() == '\n')) {
+        s.erase(0, 1);
     }
-    if (start == (int)str.length()) return "";
-
-    int end = (int)str.length() - 1;
-    while (end > start && isspace((unsigned char)str[end])) {
-        end--;
+    while (!s.empty() && (s.back() == ' ' || s.back() == '\t' || s.back() == '\n')) {
+        s.pop_back();
     }
-    return str.substr(start, end - start + 1);
+    return s;
 }
 
 int getValidInt(const string& prompt, int minVal, int maxVal) {
-    int value;
     while (true) {
         cout << prompt;
-        if (!(cin >> value)) {
-            cout << "Invalid input. Please enter a whole number.\n";
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            continue;
-        }
+        string input;
+        getline(cin, input);
+        input = trimString(input);
 
-
-        char extra;
-        bool hasExtra = false;
-        while (cin.get(extra) && extra != '\n') {
-            if (!isspace((unsigned char)extra)) {
-                hasExtra = true;
+        try {
+            size_t pos;
+            int value = stoi(input, &pos);
+            if (pos == input.length() && value >= minVal && value <= maxVal) {
+                return value;
             }
         }
+        catch (...) {}
 
-        if (hasExtra) {
-            cout << "Invalid input. Numbers only, please.\n";
-            continue;
-        }
-
-        if (value < minVal || value > maxVal) {
-            cout << "Out of range. Enter a number between " << minVal << " and " << maxVal << ".\n";
-            continue;
-        }
-
-        return value;
+        cout << "Invalid input. Enter a whole number between " << minVal << " and " << maxVal << ".\n";
     }
 }
 
 double getValidDouble(const string& prompt, double minVal, double maxVal) {
-    double value;
     while (true) {
         cout << prompt;
-        if (!(cin >> value)) {
-            cout << "Invalid input. Please enter a valid number.\n";
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            continue;
-        }
+        string input;
+        getline(cin, input);
+        input = trimString(input);
 
-        char extra;
-        bool hasExtra = false;
-        while (cin.get(extra) && extra != '\n') {
-            if (!isspace((unsigned char)extra)) {
-                hasExtra = true;
+        try {
+            size_t pos;
+            double value = stod(input, &pos);
+            if (pos == input.length() && value >= minVal && value <= maxVal) {
+                return value;
             }
         }
+        catch (...) {}
 
-        if (hasExtra) {
-            cout << "Invalid input. Numbers only, please.\n";
-            continue;
-        }
-
-        if (value < minVal || value > maxVal) {
-            cout << "Out of range. Enter a value between " << minVal << " and " << maxVal << ".\n";
-            continue;
-        }
-
-        return value;
+        cout << "Invalid input. Enter a number between " << minVal << " and " << maxVal << ".\n";
     }
 }
 
 string getNonEmptyString(const string& prompt) {
-    string input;
     while (true) {
         cout << prompt;
+        string input;
         getline(cin, input);
         input = trimString(input);
 
-        if (input.empty()) {
-            cout << "Input cannot be empty. Please try again.\n";
-            continue;
+        if (!input.empty() && (int)input.find('|') == -1) {
+            return input;
         }
-        if (input.find('|') != string::npos) {
-            cout << "Input cannot contain the '|' character. Please try again.\n";
-            continue;
-        }
-        return input;
+        cout << "Invalid input. Cannot be empty or contain '|'.\n";
     }
 }
 
 void pauseScreen() {
-    cout << "\nPress Enter to continue...";
+    cout << "\nPress Enter to continue";
     cin.get();
 }
